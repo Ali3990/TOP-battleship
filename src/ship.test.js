@@ -6,15 +6,15 @@ describe("A ship size of 3", () => {
     beforeEach(() => {
         ship = new Ship(3);
         ship.hit(); //first hit
+        ship.hit();
+        ship.hit();
     })
 
-    test("The ship has not sunk", () => {
-        expect(ship.isSunk()).toBe(false);
-    })
+    test("The ship has sunk", () => { expect(ship.isSunk()).toBe(true); })
 
-    test("The ship has been hit", () =>{
-        expect(ship.length).toBe(2)
-    })
+    test("The ship has been hit", () =>{ expect(ship.timesHit).toBe(3); })
+
+        
 })
 
 
