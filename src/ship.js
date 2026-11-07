@@ -5,7 +5,7 @@ export class Ship {
     }
 
     isSunk() {
-        if (this.length === 0) {
+        if (this.timesHit >= this.length) {
             return true;
         } else {
             return false; //not sunken yet
