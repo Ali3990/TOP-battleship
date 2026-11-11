@@ -11,20 +11,30 @@ describe("Test gameboard functionality:", () => {
         expect(gb.receiveAttack(0,0)).toBe("miss");
     })
 
-    test("hitting the 3-length ship at the base", () => {
-        expect(gb.receiveAttack(1,0)).toBe("hit")
+    test("hitting the 3-length ship the first time", () => {
+        expect(gb.receiveAttack(1,0)).toBe("hit");
+        expect(ship.timesHit).toBe(1);
     })
 
-    test("hitting the 3-length ship at middle", () => {
-        expect(gb.receiveAttack(1,1)).toBe("hit")
+    test("hitting the 3-length ship a second time", () => {
+        expect(gb.receiveAttack(1,1)).toBe("hit");
+        expect(ship.timesHit).toBe(2);
     })
 
-    test("hitting the 3-length ship at end", () => {
-        expect(gb.receiveAttack(1,2)).toBe("hit")
+    test("Sink the ship at 3 hits", () => {
+        expect(gb.receiveAttack(1,2)).toBe("You sank a ship!")
+        expect(ship.timesHit).toBe(3);
     })
 
     test("Missing the 3-length ship in adjacent cell", () => {
         expect(gb.receiveAttack(1,3)).toBe("miss")
+    })
+
+    test("Check missedAttacks on the board", () => {
+        expect(gb.missedAttacks.has("0,0")).toBe(true)
+        expect(gb.missedAttacks.has("1,3")).toBe(true)
+        expect(gb.missedAttacks.has("9,9")).toBe(false)
+        expect(gb.missedAttacks.size).toBe(2);
     })
 
 })

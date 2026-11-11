@@ -2,16 +2,20 @@
 export class Gameboard {
     constructor() {
         this.grid = Array.from({length: 10}, () => Array(10).fill(null));
+        this.missedAttacks = new Set();
     }
 
     receiveAttack(row, col) {
         let target = this.grid[row][col];
         if (target !== null) {
-            //some logic to increase timesHit on the ship
-            target.hit();
-            return target = "hit";
+            target.hit();               // increments timesHit
+            if (target.isSunk()) {
+                return "You sank a ship!"
+            } 
+            return "hit";
         } else {
-            return target = "miss";
+            this.missedAttacks.add(`${row},${col}`); //keep track of attacks that missed
+            return "miss";
         }
     }
 
