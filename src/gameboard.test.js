@@ -4,6 +4,7 @@ import { Ship } from "./ship.js";
 describe("Test gameboard functionality:", () => {
     const gb = new Gameboard; //creates board full of nulls
     const ship = new Ship(3);
+    const longShip = new Ship(6);
     gb.placeShip(ship, 1, 0, "horizontal");
 
 
@@ -37,6 +38,17 @@ describe("Test gameboard functionality:", () => {
         expect(gb.missedAttacks.size).toBe(2);
     })
 
+    test("Ship out of bounds on right edge", () =>  {
+        expect(gb.placeShip(longShip, 8, 8, "horizontal")).toBe("Check your inputs.")
+    })
+
+    test("Ship out of bounds on bottom edge", () =>  {
+        expect(gb.placeShip(longShip, 8, 0, "vertical")).toBe("Check your inputs.")
+    })
+
+    test("Long ship wasn't placed, only the length 3 ship exists", () => {
+        expect(gb.placedShips.length).toBe(1);
+    })
 })
 
 
