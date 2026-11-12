@@ -5,8 +5,10 @@ describe("Test gameboard functionality:", () => {
     const gb = new Gameboard; //creates board full of nulls
     const ship = new Ship(3);
     const longShip = new Ship(6);
-    gb.placeShip(ship, 1, 0, "horizontal");
 
+    test("Placing 3-length ship", () => {
+        expect(gb.placeShip(ship, 1, 0, "horizontal")).toBe("Ship has been placed.");
+    })
 
     test("hitting empty space records a 'miss' attack.", () => {
         expect(gb.receiveAttack(0,0)).toBe("miss");
@@ -39,11 +41,11 @@ describe("Test gameboard functionality:", () => {
     })
 
     test("Ship out of bounds on right edge", () =>  {
-        expect(gb.placeShip(longShip, 8, 8, "horizontal")).toBe("Check your inputs.")
+        expect(gb.placeShip(longShip, 8, 8, "horizontal")).toBe("Ship placement is out of bounds.")
     })
 
     test("Ship out of bounds on bottom edge", () =>  {
-        expect(gb.placeShip(longShip, 8, 0, "vertical")).toBe("Check your inputs.")
+        expect(gb.placeShip(longShip, 8, 0, "vertical")).toBe("Ship placement is out of bounds.")
     })
 
     test("Long ship wasn't placed, only the length 3 ship exists", () => {

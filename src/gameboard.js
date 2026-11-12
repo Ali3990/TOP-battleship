@@ -24,6 +24,7 @@ export class Gameboard {
         // A check to see if the ship falls within the board range.
         const betweenRange = (num) => num >= 0 && num <= 9;
 
+        // map all the coordinates the ship will fit in.
         const coords = [];
 
         let rowStep = 0;
@@ -36,37 +37,12 @@ export class Gameboard {
             coords.push(square);
         }
 
+        // if every cell the ship plans to occupy is within grid range, add ship.
         if (coords.every(([row, col]) => betweenRange(row) && betweenRange(col))) {
-
-            
-        } else {return "Ship placement is out of bounds."}
-
-        // coords.forEach(([row, col]) => this.grid[row][col] = ship);
-
-        ////
-
-        // if (orientation === "horizontal") {
-        //     if (betweenRange(row, 0, 9) && betweenRange(col + shipLength, 0, 9)) {
-        //         this.placedShips.push(ship) //store the ship object 
-        //         for (let i=0; i < ship.length; i++) {
-        //             this.grid[row][col + i] = ship;
-        //         }
-        //     } else {
-        //         return "Check your inputs."
-        //     }
-        // }
-           
-        // if (orientation === "vertical") {
-        //     if (betweenRange(row + shipLength, 0, 9) && betweenRange(col, 0, 9)) {
-        //         this.placedShips.push(ship)
-        //         for (let i=0; i < ship.length; i++) {
-        //             this.grid[row + i][col] = ship;
-        //         }
-        //     } else {
-        //         return "Check your inputs."
-        //     }
-        // }
-  
+            coords.forEach(([row, col]) => {this.grid[row][col] = ship;})
+            this.placedShips.push(ship);
+            return "Ship has been placed.";
+        } else {return "Ship placement is out of bounds.";}
     }
 
     allSunk() {
