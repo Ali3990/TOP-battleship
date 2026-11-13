@@ -3,19 +3,26 @@ export class Gameboard {
     constructor() {
         this.grid = Array.from({length: 10}, () => Array(10).fill(null));
         this.missedAttacks = new Set();
+        this.landedAttacks = new Set();
         this.placedShips = [];
     }
 
     receiveAttack(row, col) {
         let target = this.grid[row][col];
+        // check if spot was previously chosen.
+        if (this.landedAttacks.has(`${row},${col}`)) return "This spot was previously attacked."
+        if (this.missedAttacks.has(`${row},${col}`)) return "This spot was previously missed."
+
+        // the gameboard can only have null or a Ship object
         if (target !== null) {
-            target.hit();               // increments timesHit
+            this.landedAttacks.add(`${row},${col}`);
+            target.hit();              
             if (target.isSunk()) {
                 return "You sank a ship!"
             } 
             return "hit";
         } else {
-            this.missedAttacks.add(`${row},${col}`); //keep track of attacks that missed
+            this.missedAttacks.add(`${row},${col}`); //keep track of attacks that missed.
             return "miss";
         }
     }

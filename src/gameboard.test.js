@@ -48,8 +48,35 @@ describe("Test gameboard functionality:", () => {
         expect(gb.placeShip(longShip, 8, 0, "vertical")).toBe("Ship placement is out of bounds.")
     })
 
+    test("Spot was already selected previously", () => {
+        gb.receiveAttack(6, 3)
+        expect(gb.receiveAttack(6, 3)).toBe("This spot was previously missed.");
+    })
+
     test("Long ship wasn't placed, only the length 3 ship exists", () => {
         expect(gb.placedShips.length).toBe(1);
+    })
+
+    test("Place the long Ship - 2 ships placed", () => {
+        expect(gb.placeShip(longShip, 3, 4, "vertical")).toBe("Ship has been placed.");
+        expect(gb.placedShips.length).toBe(2);
+    })
+
+    test("1 ship sunk, 1 afloat", ()=> {
+        expect(gb.allSunk()).toBe(false);
+    })
+
+    test("Sink long ship to sink all the ships", () => {
+        gb.receiveAttack(3, 4)
+        gb.receiveAttack(4, 4)
+        gb.receiveAttack(5, 4)
+        gb.receiveAttack(6, 4)
+        gb.receiveAttack(7, 4)
+        expect(gb.receiveAttack(8, 4)).toBe("You sank a ship!")
+    })
+
+    test("All ships sunken", ()=> {
+        expect(gb.allSunk()).toBe(true);
     })
 })
 
