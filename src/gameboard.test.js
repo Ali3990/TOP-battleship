@@ -1,7 +1,7 @@
 import { Gameboard } from "./gameboard.js";
 import { Ship } from "./ship.js";
 
-describe("Test gameboard functionality:", () => {
+describe("Gameboard: place ships, attacking, placing out of bounds", () => {
     const gb = new Gameboard; //creates board full of nulls
     const ship = new Ship(3);
     const longShip = new Ship(6);
@@ -81,10 +81,33 @@ describe("Test gameboard functionality:", () => {
 })
 
 
+describe("Rejects overlapping ships.", () => {
+    let game;
+    let fourShip;
+    let fiveShip;
 
+    beforeEach(() => {
+        game = new Gameboard; //creates board full of nulls
+        fourShip = new Ship(4);
+        fiveShip = new Ship(5);
+        game.placeShip(fourShip, 3, 3, "horizontal")
+        game.receiveAttack(3, 5)
+    })
 
+    test("Placing a ship over an occupied spot is prohibited", () => {
+        expect(game.placeShip(fiveShip, 3, 5, "vertical")).toBe("A ship already occupies this space.")
+    })
 
+    test("Five ship never gets added, due to previous overlap", () => {
+        expect(game.placedShips.length).toBe(1);
+    })
 
-// test("Place 1-length ship and attack it", () => {
-    
-// })
+    test("Attack fourShip, fiveship doesn't take damage because it was never placed", () => {
+        expect(fourShip.timesHit).toBe(1);
+    })
+
+    test("Repeated hit doesn't go through", () => {
+        expect(game.receiveAttack(3, 5)).toBe("This spot was previously attacked.");
+    })
+
+})

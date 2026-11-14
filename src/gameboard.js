@@ -44,12 +44,15 @@ export class Gameboard {
             coords.push(square);
         }
 
+
         // if every cell the ship plans to occupy is within grid range, add ship.
         if (coords.every(([row, col]) => betweenRange(row) && betweenRange(col))) {
-            coords.forEach(([row, col]) => {this.grid[row][col] = ship;})
-            this.placedShips.push(ship);
-            return "Ship has been placed.";
-        } else {return "Ship placement is out of bounds.";}
+            if (coords.every(([row, col]) => this.grid[row][col] === null)){
+                coords.forEach(([row, col]) => {this.grid[row][col] = ship;})
+                this.placedShips.push(ship);
+                return "Ship has been placed.";
+            } else { return "A ship already occupies this space."; }
+        } else { return "Ship placement is out of bounds."; }
     }
 
     allSunk() {
