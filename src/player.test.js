@@ -24,3 +24,14 @@ describe("Testing player type classes", () => {
         expect(comp.board).not.toBe(player.board);
     })
 })
+
+describe("Testing computer methods and properties", () => {
+    const comp = new ComputerPlayer();
+    comp.pickAttack();
+    comp.pickAttack();
+
+    test("Computer runs 2 attack phases. Number of cell optons reduced from 100 -> 98.", () => {
+        expect(comp.allCells.length).toBe(98);
+    })
+
+})
