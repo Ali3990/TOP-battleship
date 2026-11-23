@@ -26,12 +26,24 @@ describe("Testing player type classes", () => {
 })
 
 describe("Testing computer methods and properties", () => {
-    const comp = new ComputerPlayer();
-    comp.pickAttack();
-    comp.pickAttack();
+    let comp;
+    beforeEach(() => {
+        comp = new ComputerPlayer();
+    })
 
     test("Computer runs 2 attack phases. Number of cell optons reduced from 100 -> 98.", () => {
+        comp.pickAttack();
+        comp.pickAttack();
         expect(comp.allCells.length).toBe(98);
+    })
+
+    test("both row and col land between 0 and 9", () => {
+        const [row, col] = comp.pickAttack();
+
+        expect(row).toBeGreaterThanOrEqual(0);
+        expect(row).toBeLessThanOrEqual(9);
+        expect(col).toBeGreaterThanOrEqual(0);
+        expect(col).toBeLessThanOrEqual(9);
     })
 
 })

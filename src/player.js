@@ -16,6 +16,7 @@ export class ComputerPlayer extends Player {
 
     pickAttack() {
         const cellIndex = Math.floor(Math.random() * (this.allCells.length));
+        // removes the targeted cell and returns it.
         const targetCell = this.allCells.splice(cellIndex, 1)[0];
         return targetCell;
     }
