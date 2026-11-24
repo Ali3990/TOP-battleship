@@ -46,4 +46,15 @@ describe("Testing computer methods and properties", () => {
         expect(col).toBeLessThanOrEqual(9);
     })
 
+    test("100 picks are all different", () => {
+        // Set automatically removes any duplicates
+        const set = new Set();
+
+        for (let i = 0; i < 100; i++) {
+            const [row, col] = comp.pickAttack();
+            set.add(`${row},${col}`);
+        }
+
+        expect(set.size).toBe(100);
+    })
 })
