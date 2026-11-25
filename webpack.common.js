@@ -14,7 +14,7 @@ export default {
 
     plugins: [
     new HtmlWebpackPlugin({
-        template: './src/template.html', // generates dist/index.html, auto-injecting <script> for the bundle above
+        template: './src/HomePage.html', // generates dist/index.html, auto-injecting <script> for the bundle above
     }),
   ],
 
