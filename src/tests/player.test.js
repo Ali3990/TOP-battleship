@@ -1,5 +1,5 @@
-import { Player, ComputerPlayer } from "./player.js";
-import { Gameboard } from "./gameboard.js";
+import { Player, ComputerPlayer } from "../player.js";
+import { Gameboard } from "../gameboard.js";
 
 describe("Testing player type classes", () => {
     let player;

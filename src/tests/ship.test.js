@@ -1,4 +1,4 @@
-import { Ship } from "./ship.js";
+import { Ship } from "../ship.js";
 
 describe("A ship size of 3", () => {
     let ship;

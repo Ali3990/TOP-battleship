@@ -1,5 +1,5 @@
-import { Gameboard } from "./gameboard.js";
-import { Ship } from "./ship.js";
+import { Gameboard } from "../gameboard.js";
+import { Ship } from "../ship.js";
 
 describe("Gameboard: place ships, attacking, placing out of bounds", () => {
     const gb = new Gameboard; //creates board full of nulls
