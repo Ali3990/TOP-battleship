@@ -9,7 +9,7 @@ export class Player {
 
 export class ComputerPlayer extends Player {
     constructor() {
-        super(); //runs Player class first.
+        super(); //copy's Player class properties first.
         this.allCells = Array.from({ length: 10 }, (_, row) =>
             Array.from({ length: 10 }, (_, col) => [row, col])).flat();
     }
