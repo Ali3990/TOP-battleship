@@ -1,24 +1,30 @@
 // This DOM module controls the rendering of the boards after every attack.
+// The human player board will display (reveal=true) their ships on the board, while the 
+// enemy's ships are hidden (reveal=false).
 
 export function renderBoard(board, container, reveal=false) {
-    // clear board first
     const boardElem = document.getElementById(`${container}`);
-    boardElem.innerHTML = "";
+    boardElem.innerHTML = "";       // clear board first
 
-    // render contents into each cell from this.grid
+    // render the board.grid into "cells" that can be only 4 different states:
+    // Water (null), ship, miss, or hit.
     board.grid.forEach((rowArray, r) => {
         rowArray.forEach((cellValue, c) => {
             const cell = document.createElement("div");
             cell.classList.add("cell");
             
-            // if human player, add "ship" to its class, used later in css.
-            if (reveal) {cell.classList.add("ship");}
+            // add classes to the element to keep track of 'ship' (if human player), 'hit' or 'miss'.
+            if (reveal & cellValue !== null) {cell.classList.add("ship");
+            if (board.missedAttacks.has(`${r},${c}`)) { cell.classList.add("miss");}
+            if (board.landedAttacks.has(`${r},${c}`)) { cell.classList.add("hit");}
 
-            // set the data-row and data-col attribute to the index values
+            // set the element's data-row and data-col attribute to the index values.
             cell.dataset.row = r;
             cell.dataset.col = c;
             boardElem.append(cell);
+            }
         })
+    
         
     })
 }
