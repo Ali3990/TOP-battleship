@@ -1,0 +1,17 @@
+#display-area {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+#player-board {
+    background-color: rgb(225, 247, 193);
+    border-color: black;
+    flex: 1;
+}
+
+#computer-board {
+    background-color: rgb(250, 224, 174);
+    border-color: black;
+    flex: 1;
+}
