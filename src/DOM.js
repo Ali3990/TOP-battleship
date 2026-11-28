@@ -6,6 +6,7 @@ export function renderBoard(board, container, reveal=false) {
     const boardElem = document.getElementById(`${container}`);
     boardElem.innerHTML = "";       // clear board first
 
+
     // render the board.grid into "cells" that can be only 4 different states:
     // Water (null), ship, miss, or hit.
     board.grid.forEach((rowArray, r) => {
@@ -14,7 +15,7 @@ export function renderBoard(board, container, reveal=false) {
             cell.classList.add("cell");
             
             // add classes to the element to keep track of 'ship' (if human player), 'hit' or 'miss'.
-            if (reveal & cellValue !== null) {cell.classList.add("ship");
+            if (reveal && cellValue !== null) {cell.classList.add("ship");}
             if (board.missedAttacks.has(`${r},${c}`)) { cell.classList.add("miss");}
             if (board.landedAttacks.has(`${r},${c}`)) { cell.classList.add("hit");}
 
@@ -22,10 +23,7 @@ export function renderBoard(board, container, reveal=false) {
             cell.dataset.row = r;
             cell.dataset.col = c;
             boardElem.append(cell);
-            }
-        })
-    
-        
-    })
-}
+            })
+        }) 
+    }
 
