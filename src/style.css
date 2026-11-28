@@ -13,13 +13,13 @@
     display: grid;
     grid-template-columns: repeat(10, 1fr );
     grid-template-rows: repeat(10, 1fr);
+    padding: 10px;
 }
 
 .cell {
     aspect-ratio: 1;
-    background-color: aquamarine;
-    border: black;
-    gap: 2px;
+    background-color: rgb(137, 219, 244);
+    border: 1px solid black;
 }
 
 .ship {
@@ -35,9 +35,9 @@
 }
 
 #player-board {
-    background-color: rgb(225, 247, 193);
+    background-color: rgb(205, 248, 141);
 }
 
 #computer-board {
-    background-color: rgb(250, 224, 174);
+    background-color: rgb(247, 148, 148);
 }
