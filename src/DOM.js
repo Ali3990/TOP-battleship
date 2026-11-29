@@ -27,3 +27,16 @@ export function renderBoard(board, container, reveal=false) {
         }) 
     }
 
+export function renderLabelAxis() {
+    // grabs both labels-top and labels-left, set into nodelist.
+    const labels = document.querySelectorAll('[class*="labels"]');
+    labels.forEach((labelStrip) => {
+        for (let i=0; i<=9; i++) {
+            const label = document.createElement("div");
+            label.classList.add("axis-num");
+            label.textContent = i;
+            labelStrip.append(label);
+        }
+    })
+}
+
