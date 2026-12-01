@@ -1,19 +1,23 @@
-
-let player;
-let enemy;
 let gameOverStatus = false;
 
-export function gameOverCheck(board) {
-    if (gameOverStatus) return; // game has not ended
+export function gameOverCheck(playerboard, enemyboard) {
+    // when either checks to be true, the game has ended and winner is declared.
 
-    if (board.allSunk()) {
-        return gameOverStatus = true;
+    if (playerboard.allSunk()) {
+        gameOverStatus = true;
+        return "You have been defeated...";
     }
+        
+    if (enemyboard.allSunk()) {
+        gameOverStatus = true;
+        const playerHeader = document.getElementById("player-name");
+        const name = playerHeader.textContent;
+        return `${name} is the winner!`;}
 }
 
 
 export function newGame() {
-    playerName(); //does this need to be async?
+    enterPlayerName(); //does this need to be async?
 
     // Clears the h3 element with id="player-name", then replaces it with the users' chosen name
     // create human and computer players
@@ -23,11 +27,12 @@ export function newGame() {
 }
 
 
-export function playerName(input) {
+export function enterPlayerName() {
     const name = document.getElementById("player-name");
     name.innerHTML = "";
+    const input = prompt("Enter name:", "Player");
     name.innerHTML = input;
-    
+
 }
 
 export function playerTurn(row, col) {
