@@ -1,31 +1,32 @@
+import { ComputerPlayer, Player } from "./player.js";
+import { renderBoard } from "./DOM.js";
+
+let nextTurn = "player";
 let gameOverStatus = false;
 
-export function gameOverCheck(playerboard, enemyboard) {
+export function gameOverCheck(player, enemy) {
     // when either checks to be true, the game has ended and winner is declared.
 
-    if (playerboard.allSunk()) {
+    if (player.board.allSunk()) {
         gameOverStatus = true;
         return "You have been defeated...";
     }
         
-    if (enemyboard.allSunk()) {
+    if (enemy.board.allSunk()) {
         gameOverStatus = true;
         const playerHeader = document.getElementById("player-name");
         const name = playerHeader.textContent;
         return `${name} is the winner!`;}
 }
 
-
+// 1. This runs first at start.
 export function newGame() {
-    enterPlayerName(); //does this need to be async?
+    // enterPlayerName();
 
-    // Clears the h3 element with id="player-name", then replaces it with the users' chosen name
-    // create human and computer players
     // human player places all ships first, then computer player places ships at random
     // render the boards
     // connect enemy board clicks to playerTurn
 }
-
 
 export function enterPlayerName() {
     const name = document.getElementById("player-name");
@@ -33,8 +34,37 @@ export function enterPlayerName() {
     name.textContent = input;
 }
 
-export function playerTurn(row, col) {
 
+// control the status display of each attack event:
+const result = document.getElementById("result");
+
+export function playerTurn(player, enemy, row, col) {
+    if (gameOverStatus) return; // game is already over, nothing happens.
+    
+    const attack = enemy.board.receiveAttack(row, col);
+
+    if (attack === "This spot was previously attacked." || attack === "This spot was previously missed.") {
+        result.textContent = attack;
+        return; 
+    }
+
+    if (attack === "You sank a ship!") {
+        const gameStatus= gameOverCheck(player, enemy)
+        if(gameOverStatus) {
+            renderBoard(enemy.board, "computer-board", false);
+            result.textContent = gameStatus;
+            return;
+        }
+        renderBoard(enemy.board, "computer-board", false);
+        nextTurn = "enemy";
+        result.textContent = attack;
+    }
+
+    if (attack === "hit" || attack === "miss") {
+        renderBoard(enemy.board, "computer-board", false);
+        nextTurn = "enemy";
+        result.textContent = attack;  
+    } 
 }
 
 
