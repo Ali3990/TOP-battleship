@@ -1,3 +1,23 @@
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+#result {
+    display: grid;
+    height: 100px;
+    align-content: center;
+    justify-content: center;
+    color: black;
+    font-weight: bold;
+    font-size: 50px;
+    animation: fadeOut 1.5s ease-out 1s forwards;
+}
+
 #display-area {
     display: grid;
     grid-template-columns: 1fr 1fr;
