@@ -29,10 +29,8 @@ export function newGame() {
 
 export function enterPlayerName() {
     const name = document.getElementById("player-name");
-    name.innerHTML = "";
-    const input = prompt("Enter name:", "Player");
-    name.innerHTML = input;
-
+    const input = prompt("Enter name:", "Player") || "Player";
+    name.textContent = input;
 }
 
 export function playerTurn(row, col) {
