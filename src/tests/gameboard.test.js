@@ -25,7 +25,7 @@ describe("Gameboard: place ships, attacking, placing out of bounds", () => {
     })
 
     test("Sink the ship at 3 hits", () => {
-        expect(gb.receiveAttack(1,2)).toBe("You sank a ship!")
+        expect(gb.receiveAttack(1,2)).toBe("A ship was sunk!")
         expect(ship.timesHit).toBe(3);
     })
 
@@ -72,7 +72,7 @@ describe("Gameboard: place ships, attacking, placing out of bounds", () => {
         gb.receiveAttack(5, 4)
         gb.receiveAttack(6, 4)
         gb.receiveAttack(7, 4)
-        expect(gb.receiveAttack(8, 4)).toBe("You sank a ship!")
+        expect(gb.receiveAttack(8, 4)).toBe("A ship was sunk!")
     })
 
     test("All ships sunken", ()=> {
