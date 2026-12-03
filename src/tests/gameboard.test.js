@@ -1,5 +1,6 @@
 import { Gameboard } from "../gameboard.js";
 import { Ship } from "../ship.js";
+import { Player } from "../player.js";
 
 describe("Gameboard: place ships, attacking, placing out of bounds", () => {
     const gb = new Gameboard; //creates board full of nulls
@@ -111,3 +112,29 @@ describe("Rejects overlapping ships.", () => {
     })
 
 })
+
+
+describe("Test methods for false positive win conditions", () => {
+    let player;
+    let playerShip;
+
+    beforeEach(() => {
+        player = new Player();
+        playerShip = new Ship(3);
+    })
+
+    test("AllSunk() only works when there's atleast one ship", () => {
+        player.board.placeShip(playerShip, 3, 5, "horizontal");
+        player.board.receiveAttack(3, 5);
+        player.board.receiveAttack(3, 6);
+        player.board.receiveAttack(3, 7);
+
+        expect(player.board.allSunk()).toBe(true);
+    })
+
+    test("[].every(..) should not return true if no ships were placed.", () => {
+        expect(player.board.allSunk()).toBe(false);
+    })
+
+})
+
