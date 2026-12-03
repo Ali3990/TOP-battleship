@@ -40,7 +40,6 @@ const result = document.getElementById("result");
 
 export function playerTurn(player, enemy, row, col) {
     if (gameOverStatus) return; // game is already over, nothing happens.
-    
     const attack = enemy.board.receiveAttack(row, col);
 
     if (attack === "This spot was previously attacked." || attack === "This spot was previously missed.") {
@@ -48,7 +47,7 @@ export function playerTurn(player, enemy, row, col) {
         return; 
     }
 
-    if (attack === "You sank a ship!") {
+    if (attack === "A ship was sunk!") {
         const gameStatus= gameOverCheck(player, enemy)
         if(gameOverStatus) {
             renderBoard(enemy.board, "computer-board", false);
@@ -67,7 +66,31 @@ export function playerTurn(player, enemy, row, col) {
     } 
 }
 
+export function compTurn(player, enemy) {
+    if (gameOverStatus) return; // game is already over, nothing happens.
 
-export function compTurn() {
+    //comp picks the cell at random, unpacks and converts to a number format.
+    const targetCell = enemy.pickAttack(); 
+    const attack = player.board.receiveAttack(targetCell[0], targetCell[1]);
 
+    // the comp never picks only unpicked cells from .allCells
+    // so there is no need to check for repeat cells.
+
+     if (attack === "A ship was sunk!") {
+        const gameStatus= gameOverCheck(player, enemy)
+        if(gameOverStatus) {
+            renderBoard(player.board, "player-board", true);
+            result.textContent = gameStatus;
+            return;
+        }
+        renderBoard(player.board, "player-board", true);
+        nextTurn = "player";
+        result.textContent = attack;
+    }
+
+    if (attack === "hit" || attack === "miss") {
+        renderBoard(player.board, "player-board", true);
+        nextTurn = "player";
+        result.textContent = attack;
+    }
 }
