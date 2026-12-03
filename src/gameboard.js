@@ -18,7 +18,7 @@ export class Gameboard {
             this.landedAttacks.add(`${row},${col}`);
             target.hit();              
             if (target.isSunk()) {
-                return "You sank a ship!"
+                return "A ship was sunk!"
             } 
             return "hit";
         } else {
@@ -56,10 +56,16 @@ export class Gameboard {
     }
 
     allSunk() {
-        // if every ship returns true, then declare a winner.
-        return this.placedShips.every(ship => ship.isSunk()); 
-    }
+        const allSunken = this.placedShips.every(ship => ship.isSunk());
+        const hasShips =  this.placedShips.length > 0;
 
+        // guard against an empty [].every() returning true. Each side must have atleast one ship. 
+        if (allSunken && hasShips) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
 
 }
