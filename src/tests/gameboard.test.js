@@ -12,16 +12,16 @@ describe("Gameboard: place ships, attacking, placing out of bounds", () => {
     })
 
     test("hitting empty space records a 'miss' attack.", () => {
-        expect(gb.receiveAttack(0,0)).toBe("miss");
+        expect(gb.receiveAttack(0,0)).toBe("Missed");
     })
 
     test("hitting the 3-length ship the first time", () => {
-        expect(gb.receiveAttack(1,0)).toBe("hit");
+        expect(gb.receiveAttack(1,0)).toBe("Hit!");
         expect(ship.timesHit).toBe(1);
     })
 
     test("hitting the 3-length ship a second time", () => {
-        expect(gb.receiveAttack(1,1)).toBe("hit");
+        expect(gb.receiveAttack(1,1)).toBe("Hit!");
         expect(ship.timesHit).toBe(2);
     })
 
@@ -31,7 +31,7 @@ describe("Gameboard: place ships, attacking, placing out of bounds", () => {
     })
 
     test("Missing the 3-length ship in adjacent cell", () => {
-        expect(gb.receiveAttack(1,3)).toBe("miss")
+        expect(gb.receiveAttack(1,3)).toBe("Missed")
     })
 
     test("Check missedAttacks on the board", () => {
