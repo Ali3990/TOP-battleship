@@ -2,12 +2,7 @@ import "./style.css";
 import { Ship} from "./ship.js";
 import { ComputerPlayer, Player } from "./player.js";
 import { renderBoard, renderLabelAxis } from "./DOM.js";
-import { enterPlayerName, gameOverCheck, newGame, playerTurn, compTurn } from "./controller.js";
-
-
-
-
-
+import { enterPlayerName, gameOverCheck, newGame, playerTurn, compTurn, playRound } from "./controller.js";
 
 
 //create players and render the boards

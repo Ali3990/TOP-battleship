@@ -3,6 +3,7 @@ import { renderBoard } from "./DOM.js";
 
 let nextTurn = "player";
 let gameOverStatus = false;
+let inputName;
 
 export function gameOverCheck(player, enemy) {
     // when either checks to be true, the game has ended and winner is declared.
@@ -15,8 +16,8 @@ export function gameOverCheck(player, enemy) {
     if (enemy.board.allSunk()) {
         gameOverStatus = true;
         const playerHeader = document.getElementById("player-name");
-        const name = playerHeader.textContent;
-        return `${name} is the winner!`;}
+        const inputName = playerHeader.textContent;
+        return `${inputName} is the winner!`;}
 }
 
 // This runs first at start.
@@ -32,8 +33,8 @@ export function newGame() {
 
 export function enterPlayerName() {
     const name = document.getElementById("player-name");
-    const input = prompt("Enter name:", "Player") || "Player";
-    name.textContent = input;
+    inputName = prompt("Enter name:", "Player") || "Player";
+    name.textContent = inputName;
 }
 
 
@@ -58,13 +59,15 @@ export function playerTurn(player, enemy, row, col) {
         }
         renderBoard(enemy.board, "computer-board", false);
         nextTurn = "enemy";
-        result.textContent = attack;
+        result.textContent = `${inputName}: ${attack}`;
+        return;
     }
 
     if (attack === "hit" || attack === "miss") {
         renderBoard(enemy.board, "computer-board", false);
         nextTurn = "enemy";
-        result.textContent = attack;  
+        result.textContent = `${inputName}: ${attack}`;
+        return;
     } 
 }
 
@@ -87,12 +90,27 @@ export function compTurn(player, enemy) {
         }
         renderBoard(player.board, "player-board", true);
         nextTurn = "player";
-        result.textContent = attack;
+        result.textContent += `  |  Enemy: ${attack}`;
+        return;
     }
 
     if (attack === "hit" || attack === "miss") {
         renderBoard(player.board, "player-board", true);
         nextTurn = "player";
-        result.textContent = attack;
+        result.textContent += `  |  Enemy: ${attack}`;
+        return;
+    }
+}
+
+
+// A single round consists of the player picking first, and the
+// enemy picks right after.Al
+export function playRound(player, enemy, row, col) {
+    if (nextTurn !== "player") return;
+
+    playerTurn(player, enemy, row, col);
+
+    if (nextTurn === "enemy") {
+        setTimeout(() => compTurn(player, enemy), 1500);
     }
 }
