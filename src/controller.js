@@ -19,11 +19,13 @@ export function gameOverCheck(player, enemy) {
         return `${name} is the winner!`;}
 }
 
-// 1. This runs first at start.
+// This runs first at start.
 export function newGame() {
-    // enterPlayerName();
+    enterPlayerName();
+    nextTurn = "player";
+    gameOverStatus = false;
 
-    // human player places all ships first, then computer player places ships at random
+    // placeholder: human player places all ships first, then computer player places ships at random
     // render the boards
     // connect enemy board clicks to playerTurn
 }

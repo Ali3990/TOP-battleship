@@ -4,6 +4,12 @@ import { ComputerPlayer, Player } from "./player.js";
 import { renderBoard, renderLabelAxis } from "./DOM.js";
 import { enterPlayerName, gameOverCheck, newGame, playerTurn, compTurn } from "./controller.js";
 
+
+
+
+
+
+
 //create players and render the boards
 const player = new Player();
 const enemy = new ComputerPlayer();
@@ -14,8 +20,8 @@ renderBoard(player.board, "player-board", true);
 renderBoard(enemy.board, "computer-board", false);
 renderLabelAxis();
 
-// const enemyShip = new Ship(5);
-// enemy.board.placeShip(enemyShip, 0, 0, "horizontal");
+const enemyShip = new Ship(5);
+enemy.board.placeShip(enemyShip, 0, 0, "horizontal");
 
 const shipOne = new Ship(4);
 player.board.placeShip(shipOne, 1, 2, "horizontal");
@@ -32,8 +38,15 @@ player.board.placeShip(shipFour, 5, 3, "vertical");
 renderBoard(player.board, "player-board", true);
 renderBoard(enemy.board, "computer-board", false);
 
-for (let i=0; i < 100; i++) {
-    compTurn(player, enemy);
-}
 
+const compBoard = document.querySelector('#computer-board');
+compBoard.addEventListener("click", (event) => {
+    const cellClick = event.target;
+    const row = Number(cellClick.dataset.row);
+    const col = Number(cellClick.dataset.col);
 
+    if (Number.isNaN(row)) return;
+        // clicks between gaps produce 'undefined'
+       
+    playRound(player, enemy, row, col);
+})
