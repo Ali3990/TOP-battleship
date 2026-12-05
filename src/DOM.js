@@ -1,3 +1,5 @@
+import { playRound } from "./controller.js";
+
 // This DOM module controls the rendering of the boards after every attack.
 // The human player board will display (reveal=true) their ships on the board, while the 
 // enemy's ships are hidden (reveal=false).
@@ -27,6 +29,7 @@ export function renderBoard(board, container, reveal=false) {
         }) 
     }
 
+
 export function renderLabelAxis() {
     // grabs both labels-top and labels-left, set into nodelist.
     const labels = document.querySelectorAll('[class*="labels"]');
@@ -40,3 +43,17 @@ export function renderLabelAxis() {
     })
 }
 
+
+export function addBoardClickListener(onCellClick) {
+    const compBoard = document.querySelector('#computer-board');
+    compBoard.addEventListener("click", (event) => {
+    const cellClick = event.target;
+    const row = Number(cellClick.dataset.row);
+    const col = Number(cellClick.dataset.col);
+
+    if (Number.isNaN(row)) return;
+        // clicks between gaps produce 'undefined'
+       
+    onCellClick(row, col);
+    })
+}
