@@ -44,7 +44,6 @@ export class Gameboard {
             coords.push(square);
         }
 
-
         // if every cell the ship plans to occupy is within grid range, add ship.
         if (coords.every(([row, col]) => betweenRange(row) && betweenRange(col))) {
             if (coords.every(([row, col]) => this.grid[row][col] === null)){

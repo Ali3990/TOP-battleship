@@ -34,9 +34,16 @@ export function newGame() {
     enemy = new ComputerPlayer();
 
     const shipLengths = [5, 4, 3, 3, 2];
+    const successMsg = "Ship has been placed.";
     shipLengths.forEach((len) => {
         const ship = new Ship(len);
-        enemy.board.placeShip(ship);
+        let msg; 
+        do {
+            const rndRow = Math.floor(Math.random() * 10); // random row (0 to 9)
+            const rndCol = Math.floor(Math.random() * 10); // random col (0 to 9)
+            const rndOrientation = Math.random() < 0.5 ? "horizontal" : "vertical";
+            msg = enemy.board.placeShip(ship, rndRow, rndCol, rndOrientation); 
+        } while (msg !== successMsg);
     })
 
     renderBoard(player.board, "player-board", true);

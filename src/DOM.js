@@ -1,5 +1,3 @@
-import { playRound } from "./controller.js";
-
 // This DOM module controls the rendering of the boards after every attack.
 // The human player board will display (reveal=true) their ships on the board, while the 
 // enemy's ships are hidden (reveal=false).
