@@ -33,6 +33,7 @@ export function newGame() {
     player = new Player();
     enemy = new ComputerPlayer();
 
+    // enemy ships gets random placement
     const shipLengths = [5, 4, 3, 3, 2];
     const successMsg = "Ship has been placed.";
     shipLengths.forEach((len) => {
@@ -50,11 +51,7 @@ export function newGame() {
     renderBoard(enemy.board, "computer-board", false);
     renderLabelAxis();
 
-
-    // placeholder: human player places all ships first, then computer player places ships at random
-
-    // render the boards
-    // connect enemy board clicks to playerTurn
+    // human player places ships
 }
 
 
