@@ -20,10 +20,10 @@ export class Gameboard {
             if (target.isSunk()) {
                 return "A ship was sunk!"
             } 
-            return "hit";
+            return "Hit!";
         } else {
             this.missedAttacks.add(`${row},${col}`); //keep track of attacks that missed.
-            return "miss";
+            return "Missed";
         }
     }
 
