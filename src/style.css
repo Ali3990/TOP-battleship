@@ -1,11 +1,11 @@
-@keyframes fadeOut {
+/* @keyframes fadeOut {
     from {
         opacity: 1;
     }
     to {
         opacity: 0;
     }
-}
+} */
 
 #result {
     display: grid;
@@ -15,7 +15,7 @@
     color: black;
     font-weight: bold;
     font-size: 50px;
-    animation: fadeOut 1.5s ease-out 1s forwards;
+    /* animation: fadeOut 1.3s ease-out 1s forwards; */
 }
 
 #display-area {
