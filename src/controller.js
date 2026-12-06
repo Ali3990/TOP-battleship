@@ -31,10 +31,10 @@ export function newGame() {
     gameOverStatus = false;
 
     player = new Player();
-    placeShipRnd(player.board);
+    placeFleetRandom(player.board);
 
     enemy = new ComputerPlayer();
-    placeShipRnd(enemy.board);
+    placeFleetRandom(enemy.board);
 
     renderBoard(player.board, "player-board", true);
     renderBoard(enemy.board, "computer-board", false);
@@ -128,7 +128,7 @@ export function playRound(row, col) {
 }
 
 
-export function placeShipRnd(board) {
+export function placeFleetRandom(board) {
     const shipLengths = [5, 4, 3, 3, 2];
     const successMsg = "Ship has been placed.";
     shipLengths.forEach((len) => {
