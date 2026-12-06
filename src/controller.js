@@ -38,7 +38,7 @@ export function newGame() {
 
     renderBoard(player.board, "player-board", true);
     renderBoard(enemy.board, "computer-board", false);
-    renderLabelAxis();
+    
 
     // human player places ships
 }
