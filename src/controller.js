@@ -31,21 +31,10 @@ export function newGame() {
     gameOverStatus = false;
 
     player = new Player();
-    enemy = new ComputerPlayer();
+    placeShipRnd(player.board);
 
-    // enemy ships gets random placement
-    const shipLengths = [5, 4, 3, 3, 2];
-    const successMsg = "Ship has been placed.";
-    shipLengths.forEach((len) => {
-        const ship = new Ship(len);
-        let msg; 
-        do {
-            const rndRow = Math.floor(Math.random() * 10); // random row (0 to 9)
-            const rndCol = Math.floor(Math.random() * 10); // random col (0 to 9)
-            const rndOrientation = Math.random() < 0.5 ? "horizontal" : "vertical";
-            msg = enemy.board.placeShip(ship, rndRow, rndCol, rndOrientation); 
-        } while (msg !== successMsg);
-    })
+    enemy = new ComputerPlayer();
+    placeShipRnd(enemy.board);
 
     renderBoard(player.board, "player-board", true);
     renderBoard(enemy.board, "computer-board", false);
@@ -62,14 +51,15 @@ export function enterPlayerName() {
 }
 
 // control the status display of each attack event:
-const result = document.getElementById("result");
+const playerResult = document.getElementById("player-result");
+const compResult = document.getElementById("computer-result");
 
 export function playerTurn(player, enemy, row, col) {
     if (gameOverStatus) return; // game is already over, nothing happens.
     const attack = enemy.board.receiveAttack(row, col);
 
     if (attack === "This spot was previously attacked." || attack === "This spot was previously missed.") {
-        result.textContent = attack;
+        compResult.textContent = attack;
         return; 
     }
 
@@ -77,19 +67,19 @@ export function playerTurn(player, enemy, row, col) {
         const gameStatus= gameOverCheck(player, enemy)
         if(gameOverStatus) {
             renderBoard(enemy.board, "computer-board", false);
-            result.textContent = gameStatus;
+            compResult.textContent = gameStatus;
             return;
         }
         renderBoard(enemy.board, "computer-board", false);
         nextTurn = "enemy";
-        result.textContent = `${inputName}: ${attack}`;
+        compResult.textContent = `${inputName}: ${attack}`;
         return;
     }
 
     if (attack === "Hit!" || attack === "Missed") {
         renderBoard(enemy.board, "computer-board", false);
         nextTurn = "enemy";
-        result.textContent = `${inputName}: ${attack}`;
+        compResult.textContent = `${inputName}: ${attack}`;
         return;
     } 
 }
@@ -109,25 +99,24 @@ export function compTurn(player, enemy) {
         const gameStatus= gameOverCheck(player, enemy)
         if(gameOverStatus) {
             renderBoard(player.board, "player-board", true);
-            result.textContent = gameStatus;
+            playerResult.textContent = gameStatus;
             return;
         }
         renderBoard(player.board, "player-board", true);
         nextTurn = "player";
-        result.textContent += `  |  Enemy: ${attack}`;
+        playerResult.textContent = `Enemy: ${attack}`;
         return;
     }
 
     if (attack === "Hit!" || attack === "Missed") {
         renderBoard(player.board, "player-board", true);
         nextTurn = "player";
-        result.textContent += `  |  Enemy: ${attack}`;
+        playerResult.textContent = `Enemy: ${attack}`;
         return;
     }
 }
 
-// A single round consists of the player picking first, and the
-// enemy picks right after.Al
+
 export function playRound(row, col) {
     if (nextTurn !== "player") return;
 
@@ -136,4 +125,20 @@ export function playRound(row, col) {
     if (nextTurn === "enemy") {
         setTimeout(() => compTurn(player, enemy), 1500);
     }
+}
+
+
+export function placeShipRnd(board) {
+    const shipLengths = [5, 4, 3, 3, 2];
+    const successMsg = "Ship has been placed.";
+    shipLengths.forEach((len) => {
+        const ship = new Ship(len);
+        let msg; 
+        do {
+            const rndRow = Math.floor(Math.random() * 10); // random row (0 to 9)
+            const rndCol = Math.floor(Math.random() * 10); // random col (0 to 9)
+            const rndOrientation = Math.random() < 0.5 ? "horizontal" : "vertical";
+            msg = board.placeShip(ship, rndRow, rndCol, rndOrientation); 
+        } while (msg !== successMsg);
+    })
 }
