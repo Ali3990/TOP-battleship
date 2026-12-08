@@ -55,3 +55,23 @@ export function addBoardClickListener(onCellClick) {
     onCellClick(row, col);
     })
 }
+
+
+export function renderDock(shipLengths, placedIndexes) {
+    const playerDock = document.getElementById("player-dock");
+    playerDock.innerHTML = "";
+
+    shipLengths.forEach((length, index) => {
+        const dockShip = document.createElement("div");
+        dockShip.classList.add("draggable-ship");
+        dockShip.dataset.index = index;
+        
+        for (let i = 0; i < length; i++) {
+            const square = document.createElement("div");
+            square.classList.add("docked");
+            dockShip.append(square);
+        }
+
+        playerDock.append(dockShip);
+    })
+}

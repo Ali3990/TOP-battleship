@@ -17,10 +17,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 80px;
+    height: 50px;
     color: black;
     font-weight: bold;
-    font-size: 35px;
+    font-size: 30px;
+    margin-inline: auto;
+    width: 500px;
     /* animation: fadeOut 1500ms ; */
 }
 
@@ -34,14 +36,35 @@
     text-align: center;
 }
 
+#dock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+}
+
+#player-dock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.draggable-ship {
+    width: 20px;
+    aspect-ratio: 1;
+    background-color: rgb(199, 251, 215);
+    color: white;
+    position: absolute;
+    cursor: grab;
+    user-select: none;
+}
+
 .board-frame {
     display: grid;
     grid-template-columns: auto 9fr;
     grid-template-rows: auto 9fr;
-    width: 90%;
     margin-inline: auto;
-    min-width: 550px;
-    max-width: 700px;
+    width: 500px;
 }
 
 /*affects player-board and game-board*/
@@ -86,9 +109,9 @@
 }
 
 #player-board {
-    background-color: rgb(205, 248, 141);
+    background-color: grey;
 }
 
 #computer-board {
-    background-color: rgb(247, 148, 148);
+    background-color: grey;
 }
