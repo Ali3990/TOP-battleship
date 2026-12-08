@@ -50,13 +50,15 @@
 }
 
 .draggable-ship {
+    color: white;
+    cursor: grab;
+    user-select: none;
+}
+
+.square {
     width: 20px;
     aspect-ratio: 1;
     background-color: rgb(199, 251, 215);
-    color: white;
-    position: absolute;
-    cursor: grab;
-    user-select: none;
 }
 
 .board-frame {
