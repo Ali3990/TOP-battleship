@@ -1,5 +1,5 @@
 import { ComputerPlayer, Player } from "./player.js";
-import { renderBoard, renderLabelAxis } from "./DOM.js";
+import { renderBoard, renderDock } from "./DOM.js";
 import { Ship } from "./ship.js";
 
 let nextTurn = "player";
@@ -7,6 +7,8 @@ let gameOverStatus = false;
 let inputName;
 let player;
 let enemy;
+const shipLengths = [5, 4, 3, 3, 2];
+
 
 export function gameOverCheck(player, enemy) {
     // when either checks to be true, the game has ended and winner is declared.
@@ -39,8 +41,9 @@ export function newGame() {
     renderBoard(player.board, "player-board", true);
     renderBoard(enemy.board, "computer-board", false);
     
-
-    // human player places ships
+    // human player drags ships to their board.
+    // renderDock()
+  
 }
 
 
@@ -129,7 +132,6 @@ export function playRound(row, col) {
 
 
 export function placeFleetRandom(board) {
-    const shipLengths = [5, 4, 3, 3, 2];
     const successMsg = "Ship has been placed.";
     shipLengths.forEach((len) => {
         const ship = new Ship(len);
