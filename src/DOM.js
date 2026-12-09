@@ -49,10 +49,25 @@ export function addBoardClickListener(onCellClick) {
     const row = Number(cellClick.dataset.row);
     const col = Number(cellClick.dataset.col);
 
+    // clicks between gaps produce 'undefined'
     if (Number.isNaN(row)) return;
-        // clicks between gaps produce 'undefined'
-       
-    onCellClick(row, col);
+        
+    onCellClick(row, col); //pass in playRound.
+    })
+}
+
+export function addBoardDropListener(onCellDrop) {
+    const playerBoard = document.querySelector('#player-board');
+    playerBoard.addEventListener("dragover", (event) => {
+        event.preventDefault();
+    })
+    playerBoard.addEventListener("drop", (event) => {
+        event.preventDefault();
+        const cellDrop = event.target;
+        const row = Number(cellDrop.dataset.row);
+        const col = Number(cellDrop.dataset.col);
+        const index = event.dataTransfer.getData("text/plain");
+        onCellDrop(Number(index), row, col);
     })
 }
 
@@ -70,7 +85,7 @@ export function renderDock(shipLengths) {
             event.dataTransfer.setData("text/plain", dockShip.dataset.index);
         })
         dockShip.draggable = true;
-        
+
         for (let i = 0; i < length; i++) {
             const square = document.createElement("div");
             square.classList.add("docked");

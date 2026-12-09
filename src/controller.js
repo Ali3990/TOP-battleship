@@ -1,5 +1,5 @@
 import { ComputerPlayer, Player } from "./player.js";
-import { renderBoard, renderDock } from "./DOM.js";
+import { renderBoard, renderDock} from "./DOM.js";
 import { Ship } from "./ship.js";
 
 let nextTurn = "player";
@@ -33,7 +33,6 @@ export function newGame() {
     gameOverStatus = false;
 
     player = new Player();
-    placeFleetRandom(player.board);
 
     enemy = new ComputerPlayer();
     placeFleetRandom(enemy.board);
@@ -42,7 +41,7 @@ export function newGame() {
     renderBoard(enemy.board, "computer-board", false);
     
     // human player drags ships to their board.
-    // renderDock()
+    renderDock(shipLengths);
   
 }
 
@@ -127,6 +126,16 @@ export function playRound(row, col) {
 
     if (nextTurn === "enemy") {
         setTimeout(() => compTurn(player, enemy), 1500);
+    }
+}
+
+
+export function dropShip(index, row, col) {
+    const ship = new Ship(shipLengths[index]);
+    const msg = player.board.placeShip(ship, row, col, "vertical"); // hardcoded orientation
+    // if successfully placed..
+    if (msg === "Ship has been placed.") {
+        renderBoard(player.board, "player-board", true);
     }
 }
 
