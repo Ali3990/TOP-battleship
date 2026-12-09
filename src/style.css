@@ -7,22 +7,29 @@
     }
 }
 
+body {
+    max-width: 1300px;
+    min-width: 1000px;
+    margin-inline: auto;
+}
+
 #result-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
+    gap: 20px;
 }
 
 #player-result, #computer-result {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 50px;
     color: black;
     font-weight: bold;
     font-size: 30px;
     margin-inline: auto;
-    width: 500px;
+    height: 50px;
+    width: 550px;
     /* animation: fadeOut 1500ms ; */
 }
 
@@ -36,29 +43,38 @@
     text-align: center;
 }
 
+/*docked elements -> draggable_ship -> player-dock, .enemy-dock -> #dock */
+
 #dock {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    justify-content: center;
+    justify-items: center;
+    margin-inline: auto;
     height: 200px;
+    gap: 20px;
 }
 
-#player-dock {
+#player-dock, #enemy-dock {
     display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 20px;
+    padding-top: 30px;
+    width: 550px;
 }
 
 .draggable-ship {
-    color: white;
+    color: rgb(187, 216, 128);
     cursor: grab;
     user-select: none;
 }
 
-.square {
-    width: 20px;
+.docked {
+    width: 40px;
     aspect-ratio: 1;
-    background-color: rgb(199, 251, 215);
+    background-color: rgb(129, 129, 129);
+    border: 1px solid black;
 }
 
 .board-frame {
@@ -66,7 +82,7 @@
     grid-template-columns: auto 9fr;
     grid-template-rows: auto 9fr;
     margin-inline: auto;
-    width: 500px;
+    width: 550px;
 }
 
 /*affects player-board and game-board*/
