@@ -73,7 +73,7 @@ body {
 .docked {
     width: 40px;
     aspect-ratio: 1;
-    background-color: rgb(129, 129, 129);
+    background-color: rgb(18, 199, 18);
     border: 1px solid black;
 }
 
@@ -115,7 +115,7 @@ body {
 }
 
 .ship {
-    background-color: green;
+    background-color: rgb(18, 199, 18);
 }
 
 .miss {

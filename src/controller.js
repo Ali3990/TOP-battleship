@@ -8,6 +8,7 @@ let inputName;
 let player;
 let enemy;
 const shipLengths = [5, 4, 3, 3, 2];
+const deployedShipIndex = new Set();
 
 
 export function gameOverCheck(player, enemy) {
@@ -131,10 +132,13 @@ export function playRound(row, col) {
 
 
 export function dropShip(index, row, col) {
+    if (deployedShipIndex.has(index)) return;
     const ship = new Ship(shipLengths[index]);
     const msg = player.board.placeShip(ship, row, col, "vertical"); // hardcoded orientation
+    
     // if successfully placed..
     if (msg === "Ship has been placed.") {
+        deployedShipIndex.add(index);
         renderBoard(player.board, "player-board", true);
     }
 }
