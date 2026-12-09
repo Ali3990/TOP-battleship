@@ -57,14 +57,19 @@ export function addBoardClickListener(onCellClick) {
 }
 
 
-export function renderDock(shipLengths, placedIndexes) {
+export function renderDock(shipLengths) {
     const playerDock = document.getElementById("player-dock");
     playerDock.innerHTML = "";
 
     shipLengths.forEach((length, index) => {
         const dockShip = document.createElement("div");
-        dockShip.classList.add("draggable-ship");
         dockShip.dataset.index = index;
+        dockShip.classList.add("draggable-ship");
+        dockShip.addEventListener("dragstart", (event) => {
+            event.target.classList.add("dragging"); // to control color
+            event.dataTransfer.setData("text/plain", dockShip.dataset.index);
+        })
+        dockShip.draggable = true;
         
         for (let i = 0; i < length; i++) {
             const square = document.createElement("div");
