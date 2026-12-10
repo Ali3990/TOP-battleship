@@ -67,6 +67,7 @@ export function addBoardDropListener(onCellDrop) {
         const row = Number(cellDrop.dataset.row);
         const col = Number(cellDrop.dataset.col);
         const index = event.dataTransfer.getData("text/plain"); // from dockShip.dataset.index
+        if (Number.isNaN(row)) return;
         onCellDrop(Number(index), row, col);
     })
 }
@@ -104,5 +105,15 @@ export function renderDock(shipLengths, placedIndexes) {
         }
 
         playerDock.append(dockShip);
+    })
+}
+
+export function showBanner(text) {
+    const banner = document.createElement("div");
+    banner.classList.add("banner");
+    banner.textContent = text;
+    document.body.append(banner);
+    banner.addEventListener("animationend", () => {
+        banner.remove();
     })
 }

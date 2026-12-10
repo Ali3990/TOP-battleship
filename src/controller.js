@@ -1,5 +1,5 @@
 import { ComputerPlayer, Player } from "./player.js";
-import { renderBoard, renderDock} from "./DOM.js";
+import { renderBoard, renderDock, showBanner} from "./DOM.js";
 import { Ship } from "./ship.js";
 
 let nextTurn = "player";
@@ -7,6 +7,7 @@ let gameOverStatus = false;
 let inputName;
 let player;
 let enemy;
+let phase;
 const shipLengths = [5, 4, 3, 3, 2];
 const deployedShipIndex = new Set();
 
@@ -32,9 +33,12 @@ export function newGame() {
     enterPlayerName();
     nextTurn = "player";
     gameOverStatus = false;
+    
+    phase = "placement";
+    playerResult.textContent = "Place your ships."
+    compResult.textContent = "Place your ships."
 
     player = new Player();
-
     enemy = new ComputerPlayer();
     placeFleetRandom(enemy.board);
 
@@ -122,6 +126,7 @@ export function compTurn(player, enemy) {
 
 export function playRound(row, col) {
     if (nextTurn !== "player") return;
+    if (phase !== "battle") return;
 
     playerTurn(player, enemy, row, col);
 
@@ -133,6 +138,7 @@ export function playRound(row, col) {
 
 export function dropShip(index, row, col) {
     if (deployedShipIndex.has(index)) return;
+
     const ship = new Ship(shipLengths[index]);
     const msg = player.board.placeShip(ship, row, col, "vertical"); // hardcoded orientation
     
@@ -141,6 +147,13 @@ export function dropShip(index, row, col) {
         deployedShipIndex.add(index);
         renderBoard(player.board, "player-board", true);
         renderDock(shipLengths, deployedShipIndex);
+    }
+
+    if (deployedShipIndex.size === shipLengths.length) {
+        phase = "battle";
+        showBanner("Let's Battle!");
+        playerResult.textContent = ""
+        compResult.textContent = ""
     }
 }
 

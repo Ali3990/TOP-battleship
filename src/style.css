@@ -13,6 +13,22 @@ body {
     margin-inline: auto;
 }
 
+.banner {
+    font-size: 50px;
+    color: black;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    text-shadow: 
+    0 0 5px #ffffff,
+    0 0 10px #ffffff,
+    0 0 20px #ff0000,
+    0 0 40px #ff7300;
+    transform: translate(-50%, -50%);
+    animation: fadeOut 4000ms forwards;
+    animation-delay: 500ms;
+}
+
 #result-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -41,6 +57,10 @@ body {
 
 .half {
     text-align: center;
+}
+
+#icon{
+    ;
 }
 
 /*docked elements -> draggable_ship -> player-dock, .enemy-dock -> #dock */
@@ -83,7 +103,8 @@ body {
     background-image: 
         linear-gradient(45deg, transparent 48%, rgba(0, 0, 0, 0.1) 49%, rgba(0, 0, 0, 0.1) 51%, transparent 52%),
         linear-gradient(-45deg, transparent 48%, rgba(0, 0, 0, 0.1) 49%, rgba(0, 0, 0, 0.1) 51%, transparent 52%);
-    border: 1px solid rgba(0, 0, 0, 0.449)    
+    border: 1px solid rgba(0, 0, 0, 0.449);
+    cursor: not-allowed;    
 }
 
 .board-frame {
