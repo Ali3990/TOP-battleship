@@ -42,7 +42,7 @@ export function newGame() {
     renderBoard(enemy.board, "computer-board", false);
     
     // human player drags ships to their board.
-    renderDock(shipLengths);
+    renderDock(shipLengths,deployedShipIndex);
   
 }
 
@@ -140,6 +140,7 @@ export function dropShip(index, row, col) {
     if (msg === "Ship has been placed.") {
         deployedShipIndex.add(index);
         renderBoard(player.board, "player-board", true);
+        renderDock(shipLengths, deployedShipIndex);
     }
 }
 

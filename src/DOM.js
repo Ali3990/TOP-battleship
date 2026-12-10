@@ -66,25 +66,36 @@ export function addBoardDropListener(onCellDrop) {
         const cellDrop = event.target;
         const row = Number(cellDrop.dataset.row);
         const col = Number(cellDrop.dataset.col);
-        const index = event.dataTransfer.getData("text/plain");
+        const index = event.dataTransfer.getData("text/plain"); // from dockShip.dataset.index
         onCellDrop(Number(index), row, col);
     })
 }
 
 
-export function renderDock(shipLengths) {
+export function renderDock(shipLengths, placedIndexes) {
     const playerDock = document.getElementById("player-dock");
     playerDock.innerHTML = "";
 
     shipLengths.forEach((length, index) => {
         const dockShip = document.createElement("div");
-        dockShip.dataset.index = index;
+   
+        dockShip.dataset.index = index; // from shipLengths array in controller.js
         dockShip.classList.add("draggable-ship");
-        dockShip.addEventListener("dragstart", (event) => {
+
+        // Check: see if ship has been placed already.
+        if (placedIndexes.has(index)) {
+            dockShip.classList.add("placed");
+            dockShip.draggable = false;  
+        } else { 
+            dockShip.addEventListener("dragstart", (event) => {
             event.target.classList.add("dragging"); // to control color
-            event.dataTransfer.setData("text/plain", dockShip.dataset.index);
-        })
-        dockShip.draggable = true;
+            event.dataTransfer.setData("text/plain", dockShip.dataset.index); //supplies the shipLengths index
+            })
+            dockShip.addEventListener("dragend", (event) => {
+                event.target.classList.remove("dragging");
+            })
+            dockShip.draggable = true;
+        }
 
         for (let i = 0; i < length; i++) {
             const square = document.createElement("div");

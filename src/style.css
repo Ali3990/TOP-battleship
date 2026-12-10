@@ -77,6 +77,15 @@ body {
     border: 1px solid black;
 }
 
+.placed .docked {
+    /* background-color: rgba(78, 77, 77, 0.379) */
+    background-color: #83838469;
+    background-image: 
+        linear-gradient(45deg, transparent 48%, rgba(0, 0, 0, 0.1) 49%, rgba(0, 0, 0, 0.1) 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(0, 0, 0, 0.1) 49%, rgba(0, 0, 0, 0.1) 51%, transparent 52%);
+    border: 1px solid rgba(0, 0, 0, 0.449)    
+}
+
 .board-frame {
     display: grid;
     grid-template-columns: auto 9fr;
