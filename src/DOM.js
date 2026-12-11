@@ -76,12 +76,14 @@ export function addRotateListener(rotateShipFunc) {
     const rotateBtn = document.getElementById("rotateBtn");
     rotateBtn.addEventListener("click", () => {
         rotateShipFunc();
+        
     })
 }
 
 
 
-export function renderDock(shipLengths, placedIndexes) {
+export function renderDock(shipLengths, placedIndexes, orientation) {
+    console.log(orientation);
     const playerDock = document.getElementById("player-dock");
     playerDock.innerHTML = "";
 
@@ -90,6 +92,7 @@ export function renderDock(shipLengths, placedIndexes) {
    
         dockShip.dataset.index = index; // from shipLengths array in controller.js
         dockShip.classList.add("draggable-ship");
+        if (orientation === "horizontal") {dockShip.classList.add("horizontal");}
 
         // Check: see if ship has been placed already.
         if (placedIndexes.has(index)) {
@@ -111,6 +114,8 @@ export function renderDock(shipLengths, placedIndexes) {
             square.classList.add("docked");
             dockShip.append(square);
         }
+
+
 
         playerDock.append(dockShip);
     })

@@ -47,7 +47,7 @@ export function newGame() {
     renderBoard(enemy.board, "computer-board", false);
     
     // human player drags ships to their board.
-    renderDock(shipLengths,deployedShipIndex);
+    renderDock(shipLengths, deployedShipIndex, shipOrientation);
   
 }
 
@@ -147,7 +147,7 @@ export function dropShip(index, row, col) {
     if (msg === "Ship has been placed.") {
         deployedShipIndex.add(index);
         renderBoard(player.board, "player-board", true);
-        renderDock(shipLengths, deployedShipIndex);
+        renderDock(shipLengths, deployedShipIndex, shipOrientation);
     }
 
     if (deployedShipIndex.size === shipLengths.length) {
@@ -159,12 +159,8 @@ export function dropShip(index, row, col) {
 }
 
 export function rotateShips() {
-    if (shipOrientation === "vertical") {
-        shipOrientation = "horizontal";
-    } 
-    if (shipOrientation === "horizontal") {
-        shipOrientation = "vertical";
-    }
+    shipOrientation = shipOrientation === "vertical" ? "horizontal" : "vertical";
+    renderDock(shipLengths, deployedShipIndex, shipOrientation)
 }
 
 
