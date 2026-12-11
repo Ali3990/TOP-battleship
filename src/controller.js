@@ -7,7 +7,7 @@ let gameOverStatus = false;
 let inputName;
 let player;
 let enemy;
-let phase;
+let phase = "idle";
 let shipOrientation = "vertical";
 const shipLengths = [5, 4, 3, 3, 2];
 const deployedShipIndex = new Set();

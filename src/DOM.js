@@ -132,4 +132,9 @@ export function showBanner(text) {
 }
 
 
-
+export function addGameStartListener(onStart) {
+    const startBtn = document.getElementById("startBtn");
+    startBtn.addEventListener("click", () => {
+        onStart();
+    })
+}

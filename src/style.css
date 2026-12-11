@@ -163,9 +163,21 @@ body {
 }
 
 #player-board {
-    background-color: grey;
+    background-color: rgb(255, 255, 255);
 }
 
 #computer-board {
-    background-color: grey;
+    background-color: rgb(255, 255, 255);
+}
+
+#btn-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+}
+
+#playerBtn, #enemyBtn {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
 }
