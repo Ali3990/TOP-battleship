@@ -72,6 +72,14 @@ export function addBoardDropListener(onCellDrop) {
     })
 }
 
+export function addRotateListener(rotateShipFunc) {
+    const rotateBtn = document.getElementById("rotateBtn");
+    rotateBtn.addEventListener("click", () => {
+        rotateShipFunc();
+    })
+}
+
+
 
 export function renderDock(shipLengths, placedIndexes) {
     const playerDock = document.getElementById("player-dock");
@@ -117,3 +125,6 @@ export function showBanner(text) {
         banner.remove();
     })
 }
+
+
+

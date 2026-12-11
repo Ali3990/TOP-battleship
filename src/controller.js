@@ -8,6 +8,7 @@ let inputName;
 let player;
 let enemy;
 let phase;
+let shipOrientation = "vertical";
 const shipLengths = [5, 4, 3, 3, 2];
 const deployedShipIndex = new Set();
 
@@ -35,8 +36,8 @@ export function newGame() {
     gameOverStatus = false;
     
     phase = "placement";
-    playerResult.textContent = "Place your ships."
-    compResult.textContent = "Place your ships."
+    playerResult.textContent = "Place your ships..."
+    compResult.textContent = "Place your ships..."
 
     player = new Player();
     enemy = new ComputerPlayer();
@@ -140,7 +141,7 @@ export function dropShip(index, row, col) {
     if (deployedShipIndex.has(index)) return;
 
     const ship = new Ship(shipLengths[index]);
-    const msg = player.board.placeShip(ship, row, col, "vertical"); // hardcoded orientation
+    const msg = player.board.placeShip(ship, row, col, shipOrientation);
     
     // if successfully placed..
     if (msg === "Ship has been placed.") {
@@ -154,6 +155,15 @@ export function dropShip(index, row, col) {
         showBanner("Let's Battle!");
         playerResult.textContent = ""
         compResult.textContent = ""
+    }
+}
+
+export function rotateShips() {
+    if (shipOrientation === "vertical") {
+        shipOrientation = "horizontal";
+    } 
+    if (shipOrientation === "horizontal") {
+        shipOrientation = "vertical";
     }
 }
 
