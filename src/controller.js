@@ -7,10 +7,11 @@ let gameOverStatus = false;
 let inputName;
 let player;
 let enemy;
+let timerID;
 let phase = "idle";
 let shipOrientation = "vertical";
 const shipLengths = [5, 4, 3, 3, 2];
-const deployedShipIndex = new Set();
+let deployedShipIndex = new Set();
 
 
 export function gameOverCheck(player, enemy) {
@@ -31,11 +32,14 @@ export function gameOverCheck(player, enemy) {
 
 // This runs first at start.
 export function newGame() {
+    clearTimeout(timerID);
     enterPlayerName();
     nextTurn = "player";
     gameOverStatus = false;
-    
     phase = "placement";
+    shipOrientation  = "vertical";
+    deployedShipIndex.clear();
+
     playerResult.textContent = "Place your ships..."
     compResult.textContent = "Place your ships..."
 
@@ -95,6 +99,7 @@ export function playerTurn(player, enemy, row, col) {
 
 export function compTurn(player, enemy) {
     if (gameOverStatus) return; // game is already over, nothing happens.
+    if (phase === "idle") return;
 
     //comp picks the cell at random, unpacks and converts to a number format.
     const targetCell = enemy.pickAttack(); 
@@ -132,7 +137,7 @@ export function playRound(row, col) {
     playerTurn(player, enemy, row, col);
 
     if (nextTurn === "enemy") {
-        setTimeout(() => compTurn(player, enemy), 1500);
+        timerID = setTimeout(() => compTurn(player, enemy), 1500);
     }
 }
 
