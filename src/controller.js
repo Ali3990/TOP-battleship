@@ -31,9 +31,10 @@ export function gameOverCheck(player, enemy) {
 
 
 // This runs first at start.
-export function newGame() {
+export function newGame(name) {
+
     clearTimeout(timerID);
-    enterPlayerName();
+    enterPlayerName(name);
     nextTurn = "player";
     gameOverStatus = false;
     phase = "placement";
@@ -56,9 +57,9 @@ export function newGame() {
 }
 
 
-export function enterPlayerName() {
+export function enterPlayerName(nameStr) {
     const name = document.getElementById("player-name");
-    inputName = prompt("Enter name:", "Player") || "Player";
+    inputName = nameStr || "Player";
     name.textContent = inputName;
 }
 

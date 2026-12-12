@@ -1,6 +1,6 @@
 import "./style.css";
 import { newGame, playRound, dropShip, rotateShips } from "./controller.js";
-import { renderLabelAxis, addBoardClickListener, addBoardDropListener, addRotateListener, addGameStartListener, renderBoard } from "./DOM.js";
+import { renderLabelAxis, addBoardClickListener, addBoardDropListener, addRotateListener, addGameStartListener, renderBoard, addNameSubmitListener } from "./DOM.js";
 import { ComputerPlayer, Player } from "./player.js";
 
 // render the boards for temporary display
@@ -10,8 +10,11 @@ renderBoard(playerPlaceholder.board, "player-board", false);
 renderBoard(enemyPlaceholder.board, "computer-board", false);
 
 
-// Round(s) start after the player clicks on the first spot on enemy board.
-addGameStartListener(newGame);
+// Opens up a dialogue box for player to enter name.
+addGameStartListener();
+
+// After name submission, newGame will run.
+addNameSubmitListener(newGame);
 
 // listener on enemy board to trigger attacks
 addBoardClickListener(playRound);

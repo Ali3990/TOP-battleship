@@ -83,7 +83,6 @@ export function addRotateListener(rotateShipFunc) {
 
 
 export function renderDock(shipLengths, placedIndexes, orientation) {
-    console.log(orientation);
     const playerDock = document.getElementById("player-dock");
     playerDock.innerHTML = "";
 
@@ -132,9 +131,21 @@ export function showBanner(text) {
 }
 
 
-export function addGameStartListener(onStart) {
+export function addGameStartListener() {
     const startBtn = document.getElementById("startBtn");
     startBtn.addEventListener("click", () => {
-        onStart();
+        const dialogName = document.getElementById("dialogue-name");
+        dialogName.showModal();
     })
+}
+
+export function addNameSubmitListener(onSubmit) {
+    const form = document.getElementById("dialogue-form"); 
+    form.addEventListener("submit", () => {
+        const nameInput = document.getElementById("nameInput");
+        onSubmit(nameInput.value);
+    })
+    
+
+
 }
