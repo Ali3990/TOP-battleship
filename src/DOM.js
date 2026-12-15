@@ -99,8 +99,11 @@ export function renderDock(shipLengths, placedIndexes, orientation) {
             dockShip.draggable = false;  
         } else { 
             dockShip.addEventListener("dragstart", (event) => {
-            event.target.classList.add("dragging"); // to control color
-            event.dataTransfer.setData("text/plain", dockShip.dataset.index); //supplies the shipLengths index
+                event.target.classList.add("dragging"); // to control color
+                event.dataTransfer.setData("text/plain", dockShip.dataset.index); //supplies the shipLengths index
+                
+                const squareDim = dockShip.querySelector(".docked");
+                event.dataTransfer.setDragImage(dockShip, squareDim.offsetWidth / 2, squareDim.offsetHeight / 2);
             })
             dockShip.addEventListener("dragend", (event) => {
                 event.target.classList.remove("dragging");
@@ -145,7 +148,4 @@ export function addNameSubmitListener(onSubmit) {
         const nameInput = document.getElementById("nameInput");
         onSubmit(nameInput.value);
     })
-    
-
-
 }
