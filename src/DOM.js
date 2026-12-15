@@ -1,3 +1,5 @@
+let draggedShip = null;
+
 // This DOM module controls the rendering of the boards after every attack.
 // The human player board will display (reveal=true) their ships on the board, while the 
 // enemy's ships are hidden (reveal=false).
@@ -23,9 +25,9 @@ export function renderBoard(board, container, reveal=false) {
             cell.dataset.row = r;
             cell.dataset.col = c;
             boardElem.append(cell);
-            })
-        }) 
-    }
+        })
+    }) 
+}
 
 
 export function renderLabelAxis() {
@@ -60,6 +62,12 @@ export function addBoardDropListener(onCellDrop) {
     const playerBoard = document.querySelector('#player-board');
     playerBoard.addEventListener("dragover", (event) => {
         event.preventDefault();
+        // this portion fires repeatedly, clear the class and re-add, otherwise it leaves a 
+        // trail of squares with the 'highlight' class as you hover the ship over the board.
+        document.querySelectorAll(".highlight").forEach((cell) => {
+            cell.classList.remove("highlight")
+        })
+        event.target.classList.add("highlight");
     })
     playerBoard.addEventListener("drop", (event) => {
         event.preventDefault();
@@ -88,7 +96,7 @@ export function renderDock(shipLengths, placedIndexes, orientation) {
 
     shipLengths.forEach((length, index) => {
         const dockShip = document.createElement("div");
-   
+        
         dockShip.dataset.index = index; // from shipLengths array in controller.js
         dockShip.classList.add("draggable-ship");
         if (orientation === "horizontal") {dockShip.classList.add("horizontal");}
@@ -101,12 +109,13 @@ export function renderDock(shipLengths, placedIndexes, orientation) {
             dockShip.addEventListener("dragstart", (event) => {
                 event.target.classList.add("dragging"); // to control color
                 event.dataTransfer.setData("text/plain", dockShip.dataset.index); //supplies the shipLengths index
-                
+                draggedShip = {shipLength: length, shipOrientation: orientation};
                 const squareDim = dockShip.querySelector(".docked");
                 event.dataTransfer.setDragImage(dockShip, squareDim.offsetWidth / 2, squareDim.offsetHeight / 2);
             })
             dockShip.addEventListener("dragend", (event) => {
                 event.target.classList.remove("dragging");
+                draggedShip = null;
             })
             dockShip.draggable = true;
         }
@@ -116,8 +125,6 @@ export function renderDock(shipLengths, placedIndexes, orientation) {
             square.classList.add("docked");
             dockShip.append(square);
         }
-
-
 
         playerDock.append(dockShip);
     })

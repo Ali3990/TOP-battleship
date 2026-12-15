@@ -113,6 +113,8 @@ body {
     cursor: not-allowed;    
 }
 
+
+
 .board-frame {
     display: grid;
     grid-template-columns: auto 9fr;
@@ -135,6 +137,9 @@ body {
     border: 1px solid black;
 }
 
+.highlight {
+    background-color: rgba(18, 199, 18, 0.30);
+}
 
 .labels-top {
     display: grid;
