@@ -67,8 +67,25 @@ export function addBoardDropListener(onCellDrop) {
         document.querySelectorAll(".highlight").forEach((cell) => {
             cell.classList.remove("highlight")
         })
-        event.target.classList.add("highlight");
+        // highlight all the cells that the full ship length will occupy. Similar pattern of placeShip.
+        const cellHover = event.target;
+        const row = Number(cellHover.dataset.row);
+        const col = Number(cellHover.dataset.col);
+        if (Number.isNaN(row)) return;
+
+        let rowStep = 0;
+        let colStep = 0;
+        if (draggedShip.shipOrientation === "horizontal") { colStep = 1;}
+        if (draggedShip.shipOrientation === "vertical") { rowStep = 1;}
+
+        for (let i = 0; i < draggedShip.shipLength; i++) {
+            const r = row + i * rowStep;
+            const c = col + i * colStep;
+            const cell = playerBoard.querySelector(`[data-row="${r}"][data-col="${c}"]`);
+            if (cell) { cell.classList.add("highlight"); }
+        }
     })
+
     playerBoard.addEventListener("drop", (event) => {
         event.preventDefault();
         const cellDrop = event.target;
