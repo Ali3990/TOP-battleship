@@ -61,12 +61,12 @@ export function addBoardClickListener(onCellClick) {
 export function addBoardDropListener(onCellDrop) {
     const playerBoard = document.querySelector('#player-board');
     playerBoard.addEventListener("dragover", (event) => {
-        event.preventDefault();
         // this portion fires repeatedly, clear the class and re-add, otherwise it leaves a 
         // trail of squares with the 'highlight' class as you hover the ship over the board.
-        document.querySelectorAll(".highlight").forEach((cell) => {
-            cell.classList.remove("highlight")
-        })
+        clearHighlight();
+        event.preventDefault();
+        
+        
         // highlight all the cells that the full ship length will occupy. Similar pattern of placeShip.
         const cellHover = event.target;
         const row = Number(cellHover.dataset.row);
@@ -133,6 +133,7 @@ export function renderDock(shipLengths, placedIndexes, orientation) {
             dockShip.addEventListener("dragend", (event) => {
                 event.target.classList.remove("dragging");
                 draggedShip = null;
+                clearHighlight();
             })
             dockShip.draggable = true;
         }
@@ -144,6 +145,12 @@ export function renderDock(shipLengths, placedIndexes, orientation) {
         }
 
         playerDock.append(dockShip);
+    })
+}
+
+function clearHighlight() {
+    document.querySelectorAll(".highlight").forEach((cell) => {
+        cell.classList.remove("highlight");
     })
 }
 
