@@ -1,47 +1,66 @@
-# Webpack-template
-A starter template for new projects: Webpack (dev server + prod build), HTML/CSS/JS scaffolding.
+# Battleship
 
-## Usage
+A browser-based version of the classic Battleship game, played against a computer opponent. Built as part of [The Odin Project](https://www.theodinproject.com/)'s Full Stack JavaScript curriculum, with a focus on test-driven development and separating game logic from the user interface.
 
-Scaffold a new project (no git history carried over):
+**Live demo:** [ali3990.github.io/TOP-battleship](https://ali3990.github.io/TOP-battleship/)
 
-```
-npx degit Ali3990/Webpack-template new-project-name
-cd new-project-name
+## Features
+
+- Drag-and-drop ship placement, with a live preview of the cells a ship will occupy
+- Horizontal and vertical ship orientation
+- Placement validation that rejects ships that overlap or extend past the board edge
+- A computer opponent that never attacks the same cell twice
+- Hit, miss, sunk, and win/loss feedback after every turn
+- Player name entry through a modal dialog
+- A dark, terminal-inspired visual theme
+
+## What I Learned
+
+### Test-Driven Development
+I wrote the core game logic (`Ship`, `Gameboard`, and `Player`) test-first using **Jest**, building it up one small, verifiable behavior at a time. The suite has 38 unit tests covering ship placement, bounds and overlap checks, attack handling, repeat-attack rejection, and win detection. Small, isolated tests made edge cases easier to track down. For example, an empty board reported "all ships sunk" because `[].every()` returns `true`, a subtle bug that I traced back to the logic layer and fixed with a guard.
+
+### Separation of Concerns
+The project is split into three layers with clear responsibilities:
+- **Logic** (`ship.js`, `gameboard.js`, `player.js`): pure game rules with no knowledge of the DOM, which makes them straightforward to unit test.
+- **Controller** (`controller.js`): owns the game state and turn flow, and decides what each user action means.
+- **DOM** (`DOM.js`): renders state and reports user input back through callbacks, without containing any game rules.
+
+### JavaScript Concepts
+- ES6 classes and inheritance (`ComputerPlayer extends Player`)
+- Passing objects by reference: each board cell holds a reference to the same `Ship` instance, so a hit on any cell updates that ship directly
+- Using `Set` with string keys (`"row,col"`) for fast lookups of attacked cells
+- Array methods such as `every`, `some`, and `includes`, plus destructuring in callbacks
+- Closures and module-scoped state
+
+### Working with the DOM
+- Event delegation on the board containers, so listeners survive re-renders
+- The HTML Drag and Drop API (`dragstart`, `dragover`, `drop`, `dragend`, `dataTransfer`, `setDragImage`)
+- `data-*` attributes and attribute selectors to map DOM cells to grid coordinates
+- The native `<dialog>` element with `showModal()`
+
+### Tooling
+- Webpack with separate development and production configurations
+- Babel and Jest for testing ES modules
+- Git with incremental commits, and deployment to GitHub Pages
+
+## Time Spent
+
+Approximately **six weeks** (November to mid-December 2026), across 32 active working days and more than 70 commits.
+
+## Running Locally
+
+```bash
+git clone git@github.com:Ali3990/TOP-battleship.git
+cd TOP-battleship
 npm install
 ```
-
-To copy the files into an existing (already-created) repo folder instead, target `.`:
-
-```
-npx degit Ali3990/Webpack-template .
-npm install
-```
-
-If that repo was created with a README/license/`.gitignore` already in it, the directory won't be empty and degit will refuse — add `--force` to overwrite them.
-
-> **Windows note:** if you see `tar snapshot download or extraction failed; falling back to git clone`, it's harmless (degit still completes via `git clone`) but usually caused by spaces in the destination path. Add `--mode=git` to skip the tarball step and avoid the warning entirely:
-> ```
-> npx degit Ali3990/Webpack-template . --mode=git
-> ```
-
-Then update `package.json`'s `name` and `description` fields for the new project (`author` is left as-is).
-
-Available scripts:
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start webpack-dev-server with live reload |
-| `npm run build` | Build for production |
+| `npm run dev` | Start the development server with live reload |
+| `npm run build` | Create a production build in `dist/` |
+| `npm test` | Run the Jest test suite |
 
-## Editing this template
+## Built With
 
-Clone normally and push changes back to `origin`:
-
-```
-git clone git@github.com:Ali3990/Webpack-template.git
-```
-
-Testing environment:
-Use the following command: `npm install --save-dev @babel/preset-env@^7`
-Check the latest version if stable.
+JavaScript (ES6+), HTML5, CSS3, Webpack, Babel, Jest
