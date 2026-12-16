@@ -11,6 +11,11 @@ body {
     max-width: 1300px;
     min-width: 1000px;
     margin-inline: auto;
+    background-image: url("./assets/radar-background.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 .banner {
@@ -133,7 +138,7 @@ body {
 
 .cell {
     aspect-ratio: 1;
-    background-color: rgb(137, 219, 244);
+    background-color: rgba(0, 0, 0, 0.671);
     border: 1px solid black;
 }
 
